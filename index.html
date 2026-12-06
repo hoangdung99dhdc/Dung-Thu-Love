@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#ffe9ee" />
+<title>An & Dương — Our Little World</title>
+<style>
+:root{--pink:#ffe8ed;--pink2:#fff1f2;--cream:#fff8f2;--ink:#4b2936;--muted:#987d85;--accent:#d985a0;--peach:#ffdbc5;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,-apple-system,sans-serif}
+header{position:sticky;top:0;z-index:20;background:#fff0f2eF;backdrop-filter:blur(12px);border-bottom:1px solid #f6dfe4}
+.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:900;font-size:20px;white-space:nowrap}.brand span{margin-right:8px}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:#795966;text-decoration:none;font-weight:700;font-size:14px}nav a:hover{color:#cf7895}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+.hero{background:var(--pink);padding:64px 0 58px}
+.hero-inner{display:grid;grid-template-columns: minmax(220px,340px) 1fr;gap:38px;align-items:center;max-width:900px;margin:auto}
+.mascot{background:var(--peach);border-radius:30px;min-height:260px;display:grid;place-items:center;position:relative;overflow:hidden}
+.mascot .bear{font-size:128px;filter:drop-shadow(0 10px 4px #b97f7040);animation:bob 3s ease-in-out infinite;cursor:pointer;user-select:none}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.hero h1{font-size:clamp(32px,5vw,48px);margin:0 0 7px;font-weight:950;letter-spacing:-1.5px}
+.subtitle{color:var(--muted);margin:0 0 20px}
+.bubble{background:#fff;border:0;border-radius:22px;padding:22px 24px;box-shadow:0 5px 0 #e9bdc8;font-size:18px;font-weight:800;color:#a88c95;min-height:76px;display:flex;align-items:center;cursor:pointer;text-align:left;width:100%}
+.hint{font-size:12px;color:#a68b93;margin-top:14px}
+section{padding:55px 0}
+section:nth-of-type(even){background:#fff8f3}
+.section-head{margin-bottom:26px}.section-head h2{font-size:clamp(27px,4vw,36px);margin:0 0 5px}.section-head p{margin:0;color:var(--muted);font-size:14px}
+.counter{background:linear-gradient(135deg,#ffe6ed,#fff0e7);border-radius:26px;padding:28px;text-align:center}
+.counter .number{font-size:clamp(46px,9vw,76px);font-weight:950;color:#cb7894;line-height:1.1}
+.counter small{color:#9c7884}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button,.button{border:0;border-radius:14px;padding:11px 16px;background:#d987a2;color:#fff;font-weight:800;cursor:pointer;font-size:14px;box-shadow:0 3px 0 #bb6e89}
+button:hover,.button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+button.secondary{background:#fff;color:#916778;box-shadow:0 2px 0 #ead5dc;border:1px solid #f0dce2}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.memory{background:#fff;padding:10px 10px 14px;border-radius:13px;box-shadow:0 7px 22px #6f47500f;transform:rotate(var(--rot,0deg));transition:.2s}
+.memory:hover{transform:translateY(-4px) rotate(0)}
+.memory img,.memory video{width:100%;height:210px;object-fit:cover;border-radius:7px;background:#f7e9e9}
+.memory .caption{padding:10px 4px 0;font-size:13px;color:#8c6d78;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.memory .delete{padding:4px 8px;font-size:11px;background:#f4e7eb;color:#8e6373;box-shadow:none}
+.empty{padding:35px 15px;text-align:center;border:2px dashed #efcbd5;border-radius:20px;color:#a98b95;grid-column:1/-1}
+.stickers{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.sticker{background:#fff;border-radius:18px;padding:15px 8px;text-align:center;cursor:pointer;box-shadow:0 3px 12px #7445520c;transition:.2s}
+.sticker span{font-size:38px;display:block}.sticker small{color:#9a7e87;font-weight:700}.sticker:hover{transform:scale(1.06) rotate(-3deg)}
+.sticker-note{min-height:25px;text-align:center;color:#bd7891;font-weight:800;margin-top:16px}
+.settings{background:#fff;border-radius:22px;padding:22px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;box-shadow:0 5px 20px #754b550c}
+label{font-size:13px;font-weight:800;color:#896c77;display:block;margin-bottom:6px}
+input[type=text],input[type=date],input[type=file]{width:100%;padding:12px;border:1px solid #efdce2;border-radius:12px;background:#fffafa;color:var(--ink);font:inherit}
+input[type=file]{font-size:13px}
+.uploadbox{background:#fff;border:2px dashed #eccbd5;border-radius:20px;padding:18px;margin-bottom:18px}
+.uploadbox p{margin:5px 0 12px;color:var(--muted);font-size:13px}
+footer{text-align:center;padding:35px 20px;color:#a78b94;font-size:13px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#563746;color:white;padding:12px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:50;font-size:13px}
+#toast.show{opacity:1}
+audio{width:100%;max-width:420px}
+.musicrow{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+@media(max-width:700px){.nav{align-items:flex-start;flex-direction:column}.hero{padding:38px 0}.hero-inner{grid-template-columns:1fr;gap:22px}.mascot{min-height:210px}.mascot .bear{font-size:100px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.memory img,.memory video{height:160px}.stickers{grid-template-columns:repeat(3,1fr)}.settings{grid-template-columns:1fr}nav{gap:13px}nav a{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="brand"><span>🐻</span><span id="brandNames">An & Dương</span></div>
+  <nav><a href="#album">Album</a><a href="#stickers">Sticker</a><a href="#days">Kỷ niệm</a><a href="#music">Nhạc</a><a href="#settings">Cài đặt</a></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap"><div class="hero-inner">
+  <div class="mascot"><div class="bear" id="mascot" title="Chạm vào mình nhé!">🐻‍❄️</div></div>
+  <div><h1 id="heroTitle">Ông xã</h1><p class="subtitle" id="heroSubtitle">Một góc nhỏ chỉ dành cho chúng mình</p>
+    <button class="bubble" id="messageBubble">Dương ăn cơm chưa? 💗</button>
+    <div class="hint">Rê chuột hoặc chạm vào lời nhắn để xem điều bất ngờ.</div>
+  </div>
+</div></div></div>
+
+<section id="days"><div class="wrap">
+  <div class="section-head"><h2>Chúng mình đã bên nhau 💞</h2><p>Mỗi ngày bên nhau đều là một điều đáng yêu.</p></div>
+  <div class="counter"><div class="number" id="dayCount">—</div><strong>ngày yêu thương</strong><br><small id="sinceText">Hãy cài ngày kỷ niệm ở phần Cài đặt nhé.</small></div>
+</div></section>
+
+<section id="album"><div class="wrap">
+  <div class="section-head"><h2>Album của chúng mình 📸</h2><p>Lưu giữ những khoảnh khắc mà mình muốn nhớ mãi.</p></div>
+  <div class="uploadbox"><strong>Thêm ảnh hoặc video mới</strong><p>Chọn một hoặc nhiều file từ điện thoại / máy tính. Dữ liệu được lưu trên trình duyệt hiện tại.</p>
+    <input id="mediaInput" type="file" accept="image/*,video/*" multiple />
+    <div class="controls"><button id="uploadBtn">Thêm vào album</button><button class="secondary" id="clearAlbum">Xóa toàn bộ album</button></div>
+  </div>
+  <div class="grid" id="albumGrid"><div class="empty">Album đang chờ những kỷ niệm đầu tiên của hai bạn 🥰</div></div>
+</div></section>
+
+<section id="stickers"><div class="wrap">
+  <div class="section-head"><h2>Góc sticker dễ thương ✨</h2><p>Chạm vào sticker để gửi một lời thương.</p></div>
+  <div class="stickers" id="stickerGrid"></div><div class="sticker-note" id="stickerNote">Chọn một chiếc sticker nhé!</div>
+</div></section>
+
+<section id="music"><div class="wrap">
+  <div class="section-head"><h2>Our little soundtrack 🎵</h2><p>Chọn bài hát đặc biệt của hai người.</p></div>
+  <div class="uploadbox">
+    <div class="musicrow"><div style="font-size:36px">🎧</div><div style="flex:1"><strong>Nhạc của chúng mình</strong><p>Chọn file MP3, M4A hoặc WAV. Trình duyệt có thể yêu cầu bạn nhấn phát.</p></div></div>
+    <input id="musicInput" type="file" accept="audio/*" />
+    <div class="controls"><button id="playMusic">▶ Phát nhạc</button><button class="secondary" id="stopMusic">Tạm dừng</button></div>
+    <audio id="audioPlayer" controls loop></audio>
+    <p class="hint" id="musicStatus">Chưa chọn bài hát.</p>
+  </div>
+</div></section>
+
+<section id="settings"><div class="wrap">
+  <div class="section-head"><h2>Thiết lập thế giới nhỏ ⚙️</h2><p>Đổi tên và ngày kỷ niệm để website mang dấu ấn riêng.</p></div>
+  <div class="settings">
+    <div><label for="nameOne">Tên người thứ nhất</label><input id="nameOne" type="text" placeholder="An" /></div>
+    <div><label for="nameTwo">Tên người thứ hai</label><input id="nameTwo" type="text" placeholder="Dương" /></div>
+    <div><label for="anniversary">Ngày bắt đầu yêu nhau</label><input id="anniversary" type="date" /></div>
+    <div><label for="heroName">Tiêu đề lời nhắn</label><input id="heroName" type="text" placeholder="Ông xã" /></div>
+  </div>
+  <div class="controls"><button id="saveSettings">Lưu cài đặt</button><button class="secondary" id="resetSettings">Khôi phục mặc định</button></div>
+</div></section>
+</main>
+<footer>Made with 💗 for our little world · <span id="footerNames">An & Dương</span></footer>
+<div id="toast"></div>
+<script>
+const DB_NAME='an-duong-love-db', STORE='media';
+let db, audioUrl=null;
+const $=id=>document.getElementById(id);
+const messages=[
+ 'Dương ăn cơm chưa? Nhớ ăn uống đầy đủ nhé 💗',
+ 'Hôm nay em có mệt không? Anh thương em nhiều!',
+ 'Cảm ơn vì đã xuất hiện trong cuộc đời anh 🌷',
+ 'Dù hôm nay thế nào, mình vẫn có nhau nhé.',
+ 'Nhớ nụ cười của em quá đi thôi 🥺',
+ 'Yêu em hôm nay, ngày mai và nhiều ngày sau nữa.',
+ 'Nếu được chọn lại, anh vẫn chọn chúng mình ❤️'
+];
+const stickerData=[['🥰','Thương em'],['🐻','Ôm một cái'],['💗','Yêu nhiều'],['🌷','Tặng hoa'],['😘','Hôn nhẹ'],['🫶','Mãi bên nhau'],['🍓','Ngọt ngào'],['🌙','Ngủ ngon'],['☀️','Ngày mới'],['🐰','Bé ngoan'],['💌','Thư tình'],['✨','Điều kỳ diệu']];
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
+function transaction(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
+function getAll(){return new Promise((resolve,reject)=>{let r=transaction().getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function addMedia(item){return new Promise((resolve,reject)=>{let r=transaction('readwrite').add(item);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function deleteMedia(id){return new Promise((resolve,reject)=>{let r=transaction('readwrite').delete(id);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+function clearMedia(){return new Promise((resolve,reject)=>{let r=transaction('readwrite').clear();r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+async function renderAlbum(){let items=await getAll(),grid=$('albumGrid');grid.innerHTML='';if(!items.length){grid.innerHTML='<div class="empty">Album đang chờ những kỷ niệm đầu tiên của hai bạn 🥰</div>';return}
+items.sort((a,b)=>b.created-a.created).forEach(item=>{let card=document.createElement('div');card.className='memory';card.style.setProperty('--rot',(Math.random()*2-1)+'deg');let url=URL.createObjectURL(item.blob);let media=item.type.startsWith('video/')?document.createElement('video'):document.createElement('img');media.src=url;if(media.tagName==='VIDEO'){media.controls=true;media.playsInline=true}else media.alt=item.name;let caption=document.createElement('div');caption.className='caption';let name=document.createElement('span');name.textContent=item.name;let del=document.createElement('button');del.className='delete';del.textContent='Xóa';del.onclick=async()=>{await deleteMedia(item.id);renderAlbum();toast('Đã xóa kỷ niệm này.')};caption.append(name,del);card.append(media,caption);grid.append(card)})}
+async function init(){await openDB();await renderAlbum();renderStickers();loadSettings()}
+function renderStickers(){let grid=$('stickerGrid');stickerData.forEach(([emoji,label])=>{let d=document.createElement('div');d.className='sticker';let s=document.createElement('span');s.textContent=emoji;let sm=document.createElement('small');sm.textContent=label;d.append(s,sm);d.onclick=()=>{$('stickerNote').textContent=emoji+' '+label+' gửi đến người thương!';toast('Đã gửi '+label+' 💗')};grid.append(d)})}
+function loadSettings(){let s=JSON.parse(localStorage.getItem('ad-settings')||'{}');$('nameOne').value=s.one||'An';$('nameTwo').value=s.two||'Dương';$('anniversary').value=s.date||'';$('heroName').value=s.hero||'Ông xã';applySettings(s)}
+function applySettings(s){let names=(s.one||'An')+' & '+(s.two||'Dương');$('brandNames').textContent=names;$('footerNames').textContent=names;$('heroTitle').textContent=s.hero||'Ông xã';if(s.date){let d=new Date(s.date+'T00:00:00'),today=new Date();today.setHours(0,0,0,0);let days=Math.max(0,Math.floor((today-d)/86400000)+1);$('dayCount').textContent=days.toLocaleString('vi-VN');$('sinceText').textContent='Từ ngày '+d.toLocaleDateString('vi-VN')}else{$('dayCount').textContent='∞';$('sinceText').textContent='Hãy cài ngày kỷ niệm ở phần Cài đặt nhé.'}}
+$('mascot').onclick=()=>{toast('Một cái ôm thật chặt dành cho bạn! 🐻');$('messageBubble').textContent=messages[Math.floor(Math.random()*messages.length)]};
+$('messageBubble').onclick=()=>{$('messageBubble').textContent=messages[Math.floor(Math.random()*messages.length)]};
+$('uploadBtn').onclick=async()=>{let files=[...$('mediaInput').files];if(!files.length){toast('Bạn hãy chọn ảnh hoặc video trước nhé.');return}for(let f of files){if(!f.type.startsWith('image/')&&!f.type.startsWith('video/'))continue;await addMedia({name:f.name,type:f.type,blob:f,created:Date.now()})} $('mediaInput').value='';await renderAlbum();toast('Đã thêm kỷ niệm vào album!')};
+$('clearAlbum').onclick=async()=>{if(confirm('Bạn có chắc muốn xóa toàn bộ ảnh và video trong album trên trình duyệt này?')){await clearMedia();renderAlbum();toast('Đã xóa album.')}};
+$('saveSettings').onclick=()=>{let s={one:$('nameOne').value.trim()||'An',two:$('nameTwo').value.trim()||'Dương',date:$('anniversary').value,hero:$('heroName').value.trim()||'Ông xã'};localStorage.setItem('ad-settings',JSON.stringify(s));applySettings(s);toast('Đã lưu thế giới nhỏ của hai bạn!')};
+$('resetSettings').onclick=()=>{if(confirm('Khôi phục tên mặc định An & Dương?')){localStorage.removeItem('ad-settings');loadSettings();toast('Đã khôi phục.')}};
+$('musicInput').onchange=()=>{let f=$('musicInput').files[0];if(!f)return;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(f);$('audioPlayer').src=audioUrl;$('musicStatus').textContent='Đang chọn: '+f.name+' (chỉ khả dụng trong phiên trình duyệt này).';toast('Đã chọn nhạc!')};
+$('playMusic').onclick=()=>{if(!$('audioPlayer').src){toast('Bạn hãy chọn file nhạc trước nhé.');return}$('audioPlayer').play().then(()=>toast('Đang phát nhạc 🎵')).catch(()=>toast('Hãy chạm nút Play trên trình phát.'))};
+$('stopMusic').onclick=()=>$('audioPlayer').pause();
+init().catch(e=>{console.error(e);toast('Trình duyệt không hỗ trợ lưu trữ album.')});
+</script>
+</body></html>
